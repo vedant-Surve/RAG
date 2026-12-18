@@ -1,4 +1,3 @@
-"""PDF -> pages -> chunks -> embeddings -> ChromaDB (your Code 1, as functions)."""
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
@@ -15,7 +14,6 @@ def ingest_pdf(file_path: str, filename: str) -> dict:
     chunks = splitter.split_documents(docs)
 
     for chunk in chunks:
-        # PyPDFLoader pages start at 0; store the page number a reader would use.
         chunk.metadata = {"filename": filename, "page": chunk.metadata.get("page", 0) + 1}
 
     get_vectorstore().add_documents(chunks)

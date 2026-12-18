@@ -14,7 +14,7 @@ from store import UPLOAD_DIR, get_vectorstore
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     UPLOAD_DIR.mkdir(exist_ok=True)
-    get_vectorstore()  # load the embedding model and open ChromaDB once, at startup
+    get_vectorstore()
     yield
 
 
@@ -28,18 +28,14 @@ app.add_middleware(
 
 
 def safe_filename(name: str) -> str:
-    """Strip any path and odd characters so the name is safe to use on disk."""
     base = Path((name or "").replace("\\", "/")).name
     return re.sub(r"[^\w.\- ()]", "_", base).strip()
 
 
 class ChatRequest(BaseModel):
     question: str
-    filename: str  # the currently selected PDF
+    filename: str
 
-
-# Plain `def` endpoints run in FastAPI's threadpool, so slow embedding/LLM calls
-# do not block other requests.
 
 @app.post("/upload")
 def upload(file: UploadFile = File(...)):

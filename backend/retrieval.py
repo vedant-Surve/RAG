@@ -1,4 +1,3 @@
-"""MMR retrieval + Groq answer (your Code 2, restricted to one selected PDF)."""
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_groq import ChatGroq
 
@@ -28,7 +27,7 @@ _llm = None
 def get_llm() -> ChatGroq:
     global _llm
     if _llm is None:
-        _llm = ChatGroq(model="openai/gpt-oss-120b")  # reads GROQ_API_KEY from .env
+        _llm = ChatGroq(model="openai/gpt-oss-120b")
     return _llm
 
 
@@ -39,7 +38,6 @@ def ask(question: str, filename: str) -> dict:
             "k": 4,
             "fetch_k": 10,
             "lambda_mult": 0.5,
-            # Applied inside the Chroma query, so only this PDF's chunks are candidates.
             "filter": {"filename": filename},
         },
     )
